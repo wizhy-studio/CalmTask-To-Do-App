@@ -34,52 +34,8 @@
     <string name="theme_system">System</string>
     <string name="theme_saved_feedback">Theme updated to %1$s</string>
 
-    <!-- Phase 1 Shell & Visual Foundation Preview -->
-    <string name="shell_today_subtitle">Calm productivity foundation</string>
-    <string name="shell_foundation_title">Visual Foundation</string>
-    <string name="shell_foundation_desc">Phase 1 establishes themes, tokens, reusable components, and adaptive navigation. Full task management arrives in Phase 2.</string>
-    <string name="shell_preview_buttons">Buttons &amp; Actions</string>
-    <string name="shell_preview_primary_btn">Primary</string>
-    <string name="shell_preview_secondary_btn">Secondary</string>
-    <string name="shell_preview_tonal_btn">Tonal</string>
-    <string name="shell_preview_destructive_btn">Delete</string>
-    <string name="shell_preview_inputs">Inputs &amp; Chips</string>
-    <string name="shell_preview_input_label">Quick note preview</string>
-    <string name="shell_preview_input_placeholder">Type to test input styling…</string>
-    <string name="shell_preview_search_placeholder">Search preview…</string>
-    <string name="shell_preview_task_row">Task Row Component</string>
-    <string name="shell_sample_task_title">Review weekly calm priorities</string>
-    <string name="shell_sample_task_desc">Tap the circle to preview completion feedback</string>
-    <string name="shell_sample_task_due">Today, 10:00 AM</string>
-    <string name="shell_sample_task_list">Personal</string>
-    <string name="shell_preview_overlays">Overlays &amp; Feedback</string>
-    <string name="shell_open_dialog">Preview Dialog</string>
-    <string name="shell_open_sheet">Preview Sheet</string>
-    <string name="shell_show_snackbar">Preview Toast</string>
-    <string name="shell_dialog_title">Confirm Action</string>
-    <string name="shell_dialog_message">This reusable CalmTask confirmation modal adapts cleanly to both Light and Dark themes.</string>
-    <string name="shell_sheet_title">Calm Bottom Sheet</string>
-    <string name="shell_sheet_body">This modal bottom sheet foundation respects keyboard and navigation bar insets and will power task creation in Phase 2.</string>
-    <string name="shell_snackbar_message">Calm feedback toast displayed</string>
-    <string name="shell_preview_states">State Foundations</string>
-    <string name="shell_state_loading">Loading</string>
-    <string name="shell_state_empty">Empty</string>
-    <string name="shell_state_error">Error</string>
+    <!-- Shared Loading Label -->
     <string name="shell_loading_label">Preparing your calm workspace…</string>
-    <string name="shell_empty_title">All clear for now</string>
-    <string name="shell_empty_desc">Empty states guide you gently on what to do next instead of showing a blank page.</string>
-    <string name="shell_error_title">Something went gently sideways</string>
-    <string name="shell_error_desc">We could not load this section right now. Please try again.</string>
-
-    <!-- Phase 1 Shell Placeholders for Future Tabs -->
-    <string name="placeholder_upcoming_title">Upcoming arrives in Phase 3</string>
-    <string name="placeholder_upcoming_desc">Tomorrow, future dates, date selection, and chronological task grouping will live here.</string>
-    <string name="placeholder_lists_title">Lists arrive in Phase 4</string>
-    <string name="placeholder_lists_desc">Organize tasks across Personal, Work, Health, Shopping, and custom lists with progress tracking.</string>
-    <string name="placeholder_completed_title">Completed &amp; Search arrive in Phase 5</string>
-    <string name="placeholder_completed_desc">Browse completed tasks, restore finished items, and search, filter, and sort across everything.</string>
-    <string name="placeholder_settings_more_title">More settings arrive in Phase 7</string>
-    <string name="placeholder_settings_more_desc">Default list, start of week, confirmation preferences, and About details will be added in Phase 7.</string>
 
     <!-- Phase 2: Today Screen & Core Task Management -->
     <string name="greeting_morning">Good morning</string>

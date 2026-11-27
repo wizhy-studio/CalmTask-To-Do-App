@@ -4,6 +4,22 @@ All notable changes to CalmTask are recorded chronologically by development phas
 
 ---
 
+## [Phase 11] — Final Production Readiness Audit
+
+### Audited & Cleaned Up
+- **Dead Resource & Manifest Hygiene (`strings.xml`, `colors.xml`, `AndroidManifest.xml`)**:
+  - Removed 37 unused Phase 1 preview/placeholder string resources (`shell_*` except active `shell_loading_label`, and `placeholder_*`).
+  - Removed 7 unused default Android template entries from `res/values/colors.xml`.
+  - Removed redundant `android:label="@string/app_name"` on `MainActivity` in `AndroidManifest.xml` (resolving Android Lint `RedundantLabel`).
+- **Full Audit Across Architecture, UI, UX, Performance, Accessibility, Security & Play Policy**:
+  - Confirmed zero exposed secrets, zero unnecessary permissions, zero `java.time.*` API 26+ hazards, zero hardcoded hex colors outside `ui/theme/`, stable `LazyColumn`/`LazyRow` item keys across all lists, WCAG AA contrast across Light & Dark themes, and full Play Policy compliance.
+
+### Verified
+- Added `FinalUserJourneyRobolectricTest` automating the full 15-step production journey (`Launch → Today → Create → Edit → Complete → Upcoming → Lists → Search → Filter → Completed → Restore → Settings → Dark Theme → Cold Restart → Verify Persistence`) against real Room SQLite and DataStore Preferences.
+- Verified clean compilation (`compile_applet`), full Android Lint (`lint_applet`), and 100% passing unit & Robolectric test suite (`gradle :app:testDebugUnitTest`).
+
+---
+
 ## [Phase 10] — Data Integrity + Edge-Case QA
 
 ### Fixed

@@ -61,28 +61,29 @@ CalmTask uses a lightweight, maintainable **Unidirectional Data Flow (UDF) MVVM*
 
 ---
 
-## 4. Target Project Structure
+## 4. Implemented Project Structure
 
 Namespace remains `com.example` per Android template constraints; all CalmTask packages are cleanly organized under `app/src/main/java/com/example/`:
 
 ```
 app/src/main/java/com/example/
 ├── MainActivity.kt                      # Single-Activity host, edge-to-edge, theme binding
-├── CalmTaskApplication.kt               # Initializes CalmTaskAppContainer (Phase 1+)
+├── CalmTaskApplication.kt               # Initializes CalmTaskAppContainer
 ├── di/
 │   └── CalmTaskAppContainer.kt          # Constructor-injected repositories & DB holder
 ├── domain/
 │   ├── model/
 │   │   ├── Task.kt                      # Core domain model
-│   │   ├── TaskList.kt                  # List/Project domain model
+│   │   ├── TaskList.kt                  # List/Project domain model + default seeded lists
 │   │   ├── Priority.kt                  # LOW, MEDIUM, HIGH enum
 │   │   ├── ThemeMode.kt                 # LIGHT (default), DARK, SYSTEM
-│   │   └── TaskQueryModels.kt           # Filter, Sort, Search state models (Phase 5)
+│   │   ├── UserPreferences.kt           # UserPreferences & StartOfWeek models
+│   │   └── TaskQueryModels.kt           # Filter, Sort, Search models & TaskQueryEngine
 │   └── util/
 │       └── CalmDateUtils.kt             # API 24+ safe ISO-8601 date/time helpers
 ├── data/
 │   ├── local/
-│   │   ├── CalmTaskDatabase.kt          # Room database + initial seed callback
+│   │   ├── CalmTaskDatabase.kt          # Room database (version 1)
 │   │   ├── entity/
 │   │   │   ├── TaskEntity.kt
 │   │   │   └── TaskListEntity.kt
@@ -94,36 +95,38 @@ app/src/main/java/com/example/
 │   └── repository/
 │       ├── TaskRepository.kt            # Interface + RoomTaskRepository
 │       ├── TaskListRepository.kt        # Interface + RoomTaskListRepository
-│       └── SettingsRepository.kt        # Interface + DataStoreSettingsRepository
+│       └── SettingsRepository.kt        # Interface + DataStoreSettingsRepository + InMemory
 └── ui/
+    ├── ThemeViewModel.kt                # Root theme & preferences ViewModel
     ├── theme/
-    │   ├── Color.kt                     # Raw palette constants (Light & Dark)
+    │   ├── Color.kt                     # Raw WCAG AA Light, Dark & List palette constants
     │   ├── CalmTaskColors.kt            # Semantic CompositionLocal color tokens
-    │   ├── Tokens.kt                    # Spacing, Radius, Borders, Elevation, Icon sizes
+    │   ├── CalmListStyle.kt             # Curated pastel list accent & rounded icon registry
+    │   ├── Tokens.kt                    # Spacing, Radius, Borders, Elevation, Icon sizes, Motion
     │   ├── Type.kt                      # Bundled Google Fonts (Outfit + Plus Jakarta Sans)
     │   └── Theme.kt                     # CalmTaskTheme (Light default, Dark, System)
     ├── components/
     │   ├── CalmButtons.kt               # Primary, Secondary, Tonal, Text, Destructive, FAB
-    │   ├── CalmCards.kt                 # Surface, Elevated, Outlined, Interactive cards
+    │   ├── CalmCards.kt                 # Surface, Elevated, Interactive cards
     │   ├── CalmInputs.kt                # Text field, Multiline notes field, Search bar
     │   ├── CalmCheckbox.kt              # Custom animated circular completion control
     │   ├── CalmChips.kt                 # Priority, Date, List, Filter chips
-    │   ├── CalmTaskRow.kt               # Canonical reusable task item row
+    │   ├── CalmTaskRow.kt               # Canonical reusable task item row & actions wrapper
     │   ├── CalmTopBar.kt                # Screen header / top app bar
     │   ├── CalmNavigation.kt            # Bottom NavigationBar + Tablet NavigationRail
     │   ├── CalmDialogsAndSheets.kt      # Confirmation modal + ModalBottomSheet wrapper
-    │   └── CalmStateFeedback.kt         # Snackbar/Toast, Loading, Empty, Error states
+    │   └── CalmStateFeedback.kt         # Snackbar/Toast, Loading, Empty, Error, Theme selector
     ├── navigation/
     │   ├── CalmTaskRoutes.kt            # Centralized route constants & argument helpers
-    │   └── CalmTaskNavHost.kt           # App shell + NavHost wiring
+    │   └── CalmTaskApp.kt               # Adaptive app shell + NavHost wiring
     └── screens/
-        ├── today/                       # Phase 2: TodayScreen, TodayViewModel
-        ├── upcoming/                    # Phase 3: UpcomingScreen, UpcomingViewModel
-        ├── lists/                       # Phase 4: ListsScreen, ListDetailScreen, ListsViewModel
-        ├── completed/                   # Phase 5: CompletedScreen + Search/Filter/Sort
-        ├── taskdetail/                  # Phase 6: TaskDetailScreen, TaskDetailViewModel
-        ├── taskeditor/                  # Phase 2 & 6: Create/Edit Task sheet/screen
-        └── settings/                    # Phase 7: SettingsScreen, SettingsViewModel
+        ├── today/                       # TodayScreen, TodayViewModel
+        ├── upcoming/                    # UpcomingScreen, UpcomingViewModel
+        ├── lists/                       # ListsScreen, ListsViewModel, ListEditorSheet, ListDetailScreen, ListDetailViewModel
+        ├── completed/                   # CompletedScreen, CompletedViewModel, TaskFilterSortSheet
+        ├── taskdetail/                  # TaskDetailScreen, TaskDetailViewModel
+        ├── taskeditor/                  # Shared Create/Edit TaskEditorSheet
+        └── settings/                    # SettingsScreen, SettingsViewModel
 ```
 
 ---
@@ -175,17 +178,17 @@ app/src/main/java/com/example/
 
 ---
 
-## 8. Phased Roadmap
+## 8. Phased Roadmap (V1 Completed)
 
-- **Phase 0** *(Current)*: Project Audit, Architecture, Design System, Data Model, UX Flow, Project Setup & Documentation.
-- **Phase 1**: Visual Foundation & App Shell (Theme, Light/Dark/System + DataStore persistence, bundled fonts, design tokens, all reusable UI components, adaptive BottomBar/NavigationRail shell).
-- **Phase 2**: Today Screen & Core Task Management (Room DB, CRUD, Complete/Reopen, Delete + Confirmation + Undo, Persistence).
-- **Phase 3**: Upcoming Tasks (Date strip/picker, Tomorrow/Future/No-date grouping, completed future tasks).
-- **Phase 4**: Lists / Projects (Default seeded lists, Create/Rename/Delete lists, task assignment, per-list view & progress).
-- **Phase 5**: Completed Screen + Search + Filters + Sorting.
-- **Phase 6**: Task Detail Screen + Polished Create/Edit Task Form UX & micro-interactions.
-- **Phase 7**: Settings Screen & Full Theme / Preferences Management.
-- **Phase 8**: Complete UI/UX Visual Polish Pass (Light & Dark audit).
-- **Phase 9**: Accessibility & Responsive QA (Small/Standard/Large phones & Tablets).
-- **Phase 10**: Data Integrity & Edge-Case QA (0 to 100+ tasks, restarts, rapid toggles).
-- **Phase 11**: Final Production Readiness Audit.
+- **Phase 0** *(Completed)*: Project Audit, Architecture, Design System, Data Model, UX Flow, Project Setup & Documentation.
+- **Phase 1** *(Completed)*: Visual Foundation & App Shell (Theme, Light/Dark/System + DataStore persistence, bundled fonts, design tokens, all reusable UI components, adaptive BottomBar/NavigationRail shell).
+- **Phase 2** *(Completed)*: Today Screen & Core Task Management (Room DB, CRUD, Complete/Reopen, Delete + Confirmation + Undo, Persistence).
+- **Phase 3** *(Completed)*: Upcoming Tasks (Date strip/picker, Tomorrow/Future/No-date grouping, completed future tasks).
+- **Phase 4** *(Completed)*: Lists / Projects (Default seeded lists, Create/Rename/Delete lists, task assignment, per-list view & progress).
+- **Phase 5** *(Completed)*: Completed Screen + Search + Filters + Sorting.
+- **Phase 6** *(Completed)*: Task Detail Screen + Polished Create/Edit Task Form UX & micro-interactions.
+- **Phase 7** *(Completed)*: Settings Screen & Full Theme / Preferences Management.
+- **Phase 8** *(Completed)*: Complete UI/UX Visual Polish Pass (Light & Dark audit).
+- **Phase 9** *(Completed)*: Accessibility & Responsive QA (WCAG AA contrast, TalkBack semantics, Small/Standard/Large phones & Tablets).
+- **Phase 10** *(Completed)*: Data Integrity & Edge-Case QA (0 to 125+ tasks, FK undo safety, rapid toggles, cold restarts).
+- **Phase 11** *(Completed)*: Final Production Readiness Audit & End-to-End Journey Verification (55/55 automated tests passing, 0 Android Lint errors).

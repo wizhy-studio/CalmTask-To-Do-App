@@ -14,26 +14,27 @@ CalmTask uses **Jetpack Navigation Compose** (`androidx.navigation:navigation-co
 
 ### 1.1 Primary Top-Level Destinations (5 Tabs)
 
-| Order | Destination | Route Constant | Icon (Selected / Unselected) | Role |
-|-------|-------------|----------------|------------------------------|------|
-| 1 | **Today** *(Start)* | `today` | `Today` (filled) / `Today` (muted) | Daily focus, progress, quick task creation |
-| 2 | **Upcoming** | `upcoming` | `CalendarMonth` | Tomorrow, future schedule, date picker, no-date |
-| 3 | **Lists** | `lists` | `Folder` / `FolderOpen` | Projects & categories with counts and progress |
-| 4 | **Completed** | `completed` | `TaskAlt` / `CheckCircleOutline` | Completed archive + Search, Filters & Sorting |
-| 5 | **Settings** | `settings` | `Settings` | Appearance (Light/Dark/System), General, About |
+| Order | Destination | Route Constant | Icon (`Rounded` Selected / `Outlined` Unselected) | Role |
+|-------|-------------|----------------|---------------------------------------------------|------|
+| 1 | **Today** *(Start)* | `today` | `Today` | Daily focus, progress, overdue + today tasks, quick task creation |
+| 2 | **Upcoming** | `upcoming` | `CalendarMonth` | 14-day date strip, calendar picker, Tomorrow/Future/No-date groups |
+| 3 | **Lists** | `lists` | `Folder` | Default & custom lists with counts, progress, and Unassigned summary |
+| 4 | **Completed** | `completed` | `CheckCircle` | Completed archive + unified Search, Filters & Sorting |
+| 5 | **Settings** | `settings` | `Settings` | Appearance (Light/Dark/System), General preferences, About & Privacy |
 
-### 1.2 Secondary Routes
+### 1.2 Secondary Routes & Modal Sheets
 
-| Screen | Route Pattern | Presentation | Back Behavior |
-|--------|---------------|--------------|---------------|
-| **List Detail** | `lists/{listId}` | Full screen inside NavHost | Pops back to `Lists` |
-| **Task Detail** | `task/{taskId}` | Full screen inside NavHost | Pops back to originating tab/screen |
-| **Create Task** | `task/create?date={isoDate}&listId={listId}` *(or ModalBottomSheet)* | Focused `ModalBottomSheet` (Compact) / Modal Sheet or Screen (Expanded) | Prompts discard if unsaved changes exist |
-| **Edit Task** | `task/edit/{taskId}` *(reuses Task Editor)* | Shared editor form pre-filled with existing task | Prompts discard if unsaved changes exist |
+| Surface | Route / Presentation | Back Behavior |
+|---------|----------------------|---------------|
+| **List Detail** | NavHost route `lists/{listId}` (and `lists/__unassigned__`) | Pops back to `Lists` |
+| **Task Detail** | NavHost route `task/{taskId}` | Pops back to originating tab/screen |
+| **Create / Edit Task** | Shared `TaskEditorSheet` (`ModalBottomSheet` hosted in context on Today, Upcoming, List Detail, Completed, Task Detail) | Prompts *"Discard changes?"* if unsaved edits exist |
+| **Create / Edit List** | `ListEditorSheet` (`ModalBottomSheet` on Lists & List Detail) | Dismisses cleanly or submits on `ImeAction.Done` |
+| **Filter & Sort** | `TaskFilterSortSheet` (`ModalBottomSheet` on Completed) | Applies live filters with one-tap Reset / Done |
 
 ### 1.3 Bottom-Tab Backstack Rules
 - Switching top-level tabs uses `launchSingleTop = true`, `restoreState = true`, and `popUpTo(graph.findStartDestination().id) { saveState = true }`.
-- Re-tapping the currently active tab scrolls its list smoothly to the top (when scrolled).
+- Non-action Snackbars dismiss when switching top-level tabs; Undo Snackbars remain available across tab switches.
 - Pressing system Back on any non-Today top-level tab returns to `Today`; pressing Back on `Today` exits the app cleanly.
 
 ---

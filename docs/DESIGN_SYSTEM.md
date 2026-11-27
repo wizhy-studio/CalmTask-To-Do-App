@@ -10,7 +10,7 @@ CalmTask's design system embodies **Calm Productivity**: soft pastel lavender ha
 
 Note on Dynamic Color: Because CalmTask has a signature soft-lavender brand identity across Light and Dark modes, CalmTask uses its bespoke lavender/pastel `ColorScheme` by default rather than overriding brand colors with device wallpaper dynamic colors.
 
-### 1.1 Light Mode Palette (Default)
+### 1.1 Light Mode Palette (Default — Verified WCAG AA `>= 4.5:1`)
 
 | Semantic Token | Hex | Usage |
 |----------------|-----|-------|
@@ -18,51 +18,62 @@ Note on Dynamic Color: Because CalmTask has a signature soft-lavender brand iden
 | `surface` | `#FFFFFF` | Primary cards, task rows, bottom navigation bar |
 | `surfaceElevated` | `#FAF9FD` | Elevated sheets, popovers, modal dialogs, subtle card headers |
 | `surfaceSubtle` | `#E6E2F0` | Input fills, unselected pill containers, progress bar tracks |
-| `textPrimary` | `#342F40` | Titles, task titles, primary body text (11.5:1 on `#FFFFFF`) |
-| `textSecondary` | `#6E698F` | Subtitles, descriptions, dates, secondary labels (4.9:1 on `#FFFFFF`) |
-| `textMuted` | `#84809B` | Placeholders, completed strikethrough text, metadata *(adjusted slightly from `#9898AD` for stronger readability; `#9898AD` reserved for decorative/icon muted tones)* |
-| `textMutedDecorative` | `#9898AD` | Subtle icons, inactive nav icons, secondary dividers |
-| `primary` | `#6E698F` | Accessible primary action fill (FAB, Primary Button, active indicators) — crisp contrast with `#FFFFFF` text (`5.1:1`) |
+| `textPrimary` | `#342F40` | Titles, task titles, primary body text |
+| `textSecondary` | `#5B567A` | Subtitles, descriptions, dates, secondary labels (refined in Phase 9 for WCAG AA across all surfaces) |
+| `textMuted` | `#666180` | Placeholders, completed strikethrough text, metadata (WCAG AA compliant on `#FFFFFF` and `#F0EEF6`) |
+| `textMutedDecorative` | `#9898AD` | Subtle decorative icons, inactive nav icons, secondary dividers |
+| `primary` | `#655F88` | Accessible primary action fill (FAB, Primary Button, active indicators) — crisp contrast with `#FFFFFF` text |
 | `onPrimary` | `#FFFFFF` | Text & icons on `primary` buttons/FAB |
 | `accent` | `#B4B1CB` | Signature CalmTask lavender pastel accent (selected pills, soft highlights, active borders) |
 | `onAccent` | `#342F40` | Text & icons on pastel `accent` containers |
 | `success` | `#BBE3E3` | Positive / completed badge & progress fill container |
-| `successForeground` | `#265D5D` | Accessible text/icon ink on `success` or white surfaces (`7.4:1` on `#FFFFFF`) |
+| `successForeground` | `#235959` | Accessible text/icon ink on `success` or white surfaces |
 | `highlight` | `#E3BBBD` | Important / medium-high highlight pastel container |
-| `highlightForeground` | `#6E383C` | Accessible text/icon ink on `highlight` containers |
-| `warning` | `#AF7670` | Destructive actions, overdue states, high-priority ink |
-| `danger` | `#AF7670` | Destructive button/icon & error border |
-| `dangerContainer` | `#F4E5E4` | Soft error/destructive container background |
+| `highlightForeground` | `#693539` | Accessible text/icon ink on `highlight` containers |
+| `warning` | `#934F49` | Destructive actions, overdue states, high-priority ink |
+| `danger` | `#934F49` | Destructive button/icon & error border |
+| `dangerContainer` | `#F5E6E5` | Soft error/destructive container background |
 | `border` | `#E2DFEC` | Subtle `1.dp` hairline borders around cards and inputs |
 | `divider` | `#EAE7F2` | Horizontal section & row separators |
 
-### 1.2 Dark Mode Palette (Intentional Twilight Lavender)
+### 1.2 Dark Mode Palette (Intentional Twilight Lavender — Verified WCAG AA `>= 4.5:1`)
 
-Dark Mode is NOT a color inversion — it preserves CalmTask's lavender serenity in deep, low-glare twilight tones with layered surface depth (`background` -> `surface` -> `surfaceElevated`).
+Dark Mode is NOT a color inversion — it preserves CalmTask's lavender serenity in deep, low-glare twilight tones with layered surface stepping (`background` -> `surface` -> `surfaceElevated`) and crisp hairline borders rather than heavy drop shadows.
 
 | Semantic Token | Hex | Usage |
 |----------------|-----|-------|
 | `background` | `#181722` | Deep twilight indigo-charcoal canvas |
 | `surface` | `#242230` | Primary cards, task rows, bottom bar |
-| `surfaceElevated` | `#2C2939` | Bottom sheets, modals, dialogs, active cards |
+| `surfaceElevated` | `#2C2939` | Bottom sheets, modals, dialogs, active cards (no M3 tonal wash) |
 | `surfaceSubtle` | `#322F42` | Input fills, unselected chips, progress bar tracks |
-| `textPrimary` | `#F2F0F6` | Titles, task titles, primary body (`14.3:1` on `#181722`) |
-| `textSecondary` | `#B9B5C9` | Subtitles, descriptions, dates (`7.8:1` on `#242230`) |
-| `textMuted` | `#9691A9` | Placeholders, metadata, completed strikethrough (`4.7:1` on `#242230`) |
+| `textPrimary` | `#F2F0F6` | Titles, task titles, primary body |
+| `textSecondary` | `#B9B5C9` | Subtitles, descriptions, dates |
+| `textMuted` | `#A49FB8` | Placeholders, metadata, completed strikethrough (refined in Phase 9 for WCAG AA on `#242230` & `#322F42`) |
 | `textMutedDecorative` | `#89849B` | Subtle inactive icons & secondary chrome |
-| `primary` | `#8F8BAA` | Calm luminous lavender for primary buttons & FAB |
-| `onPrimary` | `#181722` | High-contrast dark ink on `primary` fills (`5.8:1`) |
+| `primary` | `#9F9BBC` | Calm luminous lavender for primary buttons & FAB |
+| `onPrimary` | `#181722` | High-contrast dark ink on `primary` fills |
 | `accent` | `#3D3952` | Soft muted lavender container for selected pills/nav indicator |
 | `onAccent` | `#F2F0F6` | Crisp light ink on `accent` containers |
 | `success` | `#7FB9B9` | Positive / completed accent & checkbox fill |
-| `successForeground` | `#142A2A` | Dark ink on `success` fills (or `#9BD0D0` when used as text on dark surface) |
-| `highlight` | `#B98287` | Important / warm rose-lavender highlight |
-| `highlightForeground` | `#2B181A` | Ink on `highlight` containers |
+| `successForeground` | `#132929` | High-contrast ink on `success` fills |
+| `highlight` | `#D8A5AA` | Important / warm rose-lavender highlight |
+| `highlightForeground` | `#271517` | High-contrast ink on `highlight` containers |
 | `warning` | `#C18A83` | Overdue / caution indicator |
-| `danger` | `#D4958E` | Destructive ink & error borders (enhanced contrast on `#242230`) |
+| `danger` | `#D4958E` | Destructive ink & error borders |
 | `dangerContainer` | `#3A2628` | Soft dark rose container for error banners |
 | `border` | `#353245` | Subtle `1.dp` edge definition for dark cards |
 | `divider` | `#2E2B3D` | Soft hairline dividers |
+
+### 1.2.1 Curated List Accent Pairs (`CalmPalette` / `CalmListStyle.kt`)
+
+| Accent Key | Light Container | Dark Container |
+|------------|-----------------|----------------|
+| `lavender` | `#DDD9EE` | `#3C3854` |
+| `mint` | `#CDECEC` | `#264042` |
+| `blush` | `#F0D5D7` | `#472F34` |
+| `sky` | `#D5E3F2` | `#28394A` |
+| `peach` | `#F2DFD3` | `#47362D` |
+| `sage` | `#D8E8DC` | `#2B3F31` |
 
 ### 1.3 System Theme Behavior
 - **Default**: `ThemeMode.LIGHT` on first launch (explicitly per CalmTask product spec).
@@ -79,7 +90,7 @@ Every priority displays **both** a tinted pill/dot AND an explicit text label + 
 
 ## 2. Typography System
 
-**Font Families** *(bundled locally in `app/src/main/res/font/` via `font-util` in Phase 1)*:
+**Font Families** *(bundled locally in `app/src/main/res/font/outfit.ttf` and `plus_jakarta_sans.ttf`)*:
 - **Display / Headings**: `Outfit` — calm, contemporary geometric sans with gentle curves.
 - **UI / Body / Labels**: `Plus Jakarta Sans` — crisp, warm, ultra-legible at small and medium sizes.
 
@@ -87,15 +98,17 @@ All sizes use `sp` so Android font-scaling accessibility works seamlessly. Minim
 
 | Semantic Role | M3 Mapping | Font Family | Size | Weight | Line Height | Letter Spacing |
 |---------------|------------|-------------|------|--------|-------------|----------------|
+| **Hero Display** | `displaySmall` | `Outfit` | `30.sp` | SemiBold (`600`) | `38.sp` | `-0.4.sp` |
 | **Screen Title** | `headlineMedium` | `Outfit` | `26.sp` | SemiBold (`600`) | `32.sp` | `-0.3.sp` |
 | **Hero Greeting** | `headlineSmall` | `Outfit` | `22.sp` | SemiBold (`600`) | `28.sp` | `-0.2.sp` |
+| **Card / Detail Title** | `titleLarge` | `Outfit` | `20.sp` | SemiBold (`600`) | `26.sp` | `-0.1.sp` |
 | **Section Title** | `titleMedium` | `Outfit` | `17.sp` | SemiBold (`600`) | `24.sp` | `0.sp` |
+| **Subsection Header** | `titleSmall` | `Plus Jakarta Sans` | `15.sp` | SemiBold (`600`) | `20.sp` | `0.sp` |
 | **Task Title** | `bodyLarge` | `Plus Jakarta Sans` | `15.sp` | Medium (`500`) | `22.sp` | `0.sp` |
 | **Body Copy** | `bodyMedium` | `Plus Jakarta Sans` | `14.sp` | Regular (`400`) | `21.sp` | `0.1.sp` |
 | **Secondary Info** | `bodySmall` | `Plus Jakarta Sans` | `13.sp` | Regular (`400`) | `18.sp` | `0.15.sp` |
-| **Metadata / Date** | `labelMedium` | `Plus Jakarta Sans` | `12.sp` | Medium (`500`) | `16.sp` | `0.2.sp` |
 | **Button Label** | `labelLarge` | `Plus Jakarta Sans` | `14.sp` | SemiBold (`600`) | `20.sp` | `0.1.sp` |
-| **Chip / Tag Label** | `labelMedium` | `Plus Jakarta Sans` | `12.sp` | Medium (`500`) | `16.sp` | `0.2.sp` |
+| **Metadata / Chips / Dates** | `labelMedium` | `Plus Jakarta Sans` | `12.sp` | Medium (`500`) | `16.sp` | `0.2.sp` |
 | **Navigation Label** | `labelSmall` | `Plus Jakarta Sans` | `12.sp` | Medium (`500`) | `16.sp` | `0.15.sp` |
 
 ---
@@ -166,20 +179,25 @@ CalmTask prioritizes **surface contrast + subtle `1.dp` borders** over heavy dro
 
 ---
 
-## 7. Component Library Inventory (Implemented in Phase 1)
+## 7. Component Library Inventory (Implemented)
 
-1. **Buttons**: `CalmPrimaryButton`, `CalmSecondaryButton` (outlined), `CalmTonalButton`, `CalmTextButton`, `CalmDestructiveButton`, `CalmFab` — all `48.dp+` height, ripple feedback, loading & disabled states.
-2. **Cards**: `CalmCard` (standard surface + hairline border), `CalmElevatedCard` (summary/progress hero), `CalmInteractiveCard` (clickable with ripple).
-3. **Inputs**: `CalmTextField` (single-line, label, supporting/error text, clear action), `CalmMultilineField` (description), `CalmSearchField` (pill-shaped, leading search icon, trailing clear button).
-4. **Checkboxes**: `CalmTaskCheckbox` — `48.dp` touch target wrapping a `24.dp` animated circular ring that morphs into `success` mint fill with a spring-animated checkmark.
-5. **Chips**: `CalmFilterChip`, `CalmPriorityBadge`, `CalmMetadataChip` (date/time/list pill).
-6. **Task Row**: `CalmTaskRow` — canonical list item combining `CalmTaskCheckbox`, title (strikethrough + muted when completed), optional description preview, metadata pills (due date/time, list pill, priority badge), and subtle press state.
-7. **Top App Bar**: `CalmTopBar` — clean transparent/surface-blended header respecting `statusBars` insets, optional back button (`Icons.AutoMirrored.Rounded.ArrowBack`), title, subtitle, and trailing actions.
-8. **Navigation**: `CalmBottomNavBar` (Compact width `< 600.dp`, respects `navigationBars` insets) + `CalmNavigationRail` (Medium/Expanded width `>= 600.dp`).
-9. **Modals & Bottom Sheets**: `CalmConfirmDialog` (standard & destructive confirmation) + `CalmBottomSheet` (`ModalBottomSheet` with `28.dp` top corners, subtle drag handle, `imePadding()`).
-10. **Feedback & State Foundations**:
-    - `CalmSnackbarHost` (success, neutral, error, and Undo action variants).
-    - `CalmLoadingState` (calm subtle indicator + optional label).
-    - `CalmEmptyState` (soft tinted circular emblem, clear title, concise explanation, optional primary CTA button).
-    - `CalmErrorState` (human-readable message, gentle icon, Retry CTA).
-    - `CalmSuccessBanner` / inline feedback for completed milestones.
+1. **Buttons (`CalmButtons.kt`)**: `CalmPrimaryButton`, `CalmSecondaryButton` (outlined), `CalmTonalButton`, `CalmTextButton`, `CalmDestructiveButton`, `CalmFab` — unified `CalmRadius.md` (`16.dp`) rectangular geometry, `CalmDimensions.buttonHeight` (`50.dp`), ripple feedback, loading & disabled states.
+2. **Cards (`CalmCards.kt`)**: `CalmCard`, `CalmElevatedCard`, `CalmInteractiveCard` — clean surface stepping + hairline borders in Dark Mode, full disabled state support.
+3. **Inputs (`CalmInputs.kt`)**: `CalmTextField`, `CalmMultilineField`, `CalmSearchField` (pill-shaped, `ImeAction.Search` with focus clear, `48.dp` clear button).
+4. **Checkboxes (`CalmCheckbox.kt`)**: `CalmTaskCheckbox` — `48.dp` touch target with `Modifier.toggleable(role = Role.Checkbox)` wrapping a `24.dp` animated circular ring that morphs into `success` mint fill with a checkmark.
+5. **Chips (`CalmChips.kt`)**: `CalmFilterChip` (`1.5.dp` selected border), `CalmPriorityBadge`, `CalmMetadataChip` (date/time/list pill).
+6. **Task Row (`CalmTaskRow.kt`)**: `CalmTaskRow` + `CalmTaskItemWithActions` — canonical list item combining `CalmTaskCheckbox`, title, optional description preview, metadata pills, overflow menu (`Edit`, `Move to list`, `Restore`, `Delete`), and reduced-motion-aware completion transitions.
+7. **Top App Bar (`CalmTopBar.kt`)**: Edge-to-edge header respecting `statusBars` insets, `heading()` semantics on titles, optional `48.dp` back button (`Icons.AutoMirrored.Rounded.ArrowBack`), subtitle, and trailing actions.
+8. **Navigation (`CalmNavigation.kt`)**: `CalmBottomNavBar` (`< 600.dp`, respects `navigationBars` insets) + vertically scrollable `CalmNavigationRail` (`>= 600.dp`).
+9. **Modals & Bottom Sheets (`CalmDialogsAndSheets.kt`)**: `CalmConfirmDialog` + `CalmBottomSheet` (`28.dp` top corners, `heading()` title semantics, `imePadding()`, zero unintended M3 tonal wash in Dark Mode).
+10. **Feedback & State Foundations (`CalmStateFeedback.kt`)**: `CalmSnackbarHost`, `CalmLoadingState`, `CalmEmptyState`, `CalmErrorState`, `CalmSuccessBanner`, and `CalmThemeModeSelector` (`selectableGroup()` + `selectable()`).
+
+---
+
+## 8. Accessibility & Responsive Standards (Verified in Phase 9)
+
+- **WCAG AA Contrast**: All semantic foreground/background pairs across Light & Dark modes pass `>= 4.5:1` (enforced via W3C relative luminance unit tests in `AccessibilityResponsiveRobolectricTest`).
+- **Touch Targets**: `CalmDimensions.minTouchTarget = 48.dp` enforced explicitly on all interactive controls and `IconButton`s.
+- **Screen Reader Semantics**: `heading()` on screen/sheet/section headers, `Role.Checkbox` on task checkboxes, single merged `Role.Switch` on Settings delete confirmation, and `selectableGroup()` / `selectable()` on segmented & picker option groups.
+- **Responsive Breakpoints (`CalmDimensions`)**: `compactBreakpoint = 600.dp` (switches `CalmBottomNavBar` to scrollable `CalmNavigationRail`), `maxReadingWidth = 720.dp` centered on wide screens; verified across `320dp`, `412dp`, `480dp`, `840dp`, `640×360dp` landscape, and `1.6x` font scale.
+- **Reduced Motion**: `LocalCalmReducedMotion` reads Android `ANIMATOR_DURATION_SCALE == 0f` and collapses Compose animations to instant snaps when enabled.

@@ -85,9 +85,10 @@ enum class Priority(val sortWeight: Int) {
 
 ### List Deletion Behavior (Sensible & Non-Destructive)
 When a user deletes a List that contains tasks:
-- The confirmation dialog clearly states: *"Delete '<List Name>'? Tasks in this list will be kept and moved to Unassigned."*
+- The confirmation dialog clearly states how many tasks will be kept and moved to **Unassigned**.
 - Because the foreign key uses `ON DELETE SET NULL`, **zero user tasks are ever lost** when deleting a list.
-- If the deleted list was saved as `defaultListId` in Settings, `SettingsRepository` resets `defaultListId` to `null` (No default / Unassigned).
+- If the deleted list was saved as `defaultListId` in Settings, `SettingsViewModel`, `TodayScreen`, and `UpcomingScreen` resolve `defaultListId` against active lists and fall back cleanly to `None` (`null`).
+- `RoomTaskRepository` checks `taskListDao.existsById(listId)` before `upsertTask` and `moveTaskToList`, automatically sanitizing stale deleted `listId` values to `null` (e.g., when tapping **Undo** after deleting a task and then deleting its list) to prevent `SQLiteConstraintException`.
 
 ---
 
@@ -102,34 +103,58 @@ When a user deletes a List that contains tasks:
 
 ---
 
-## 5. Repository Contracts
+## 5. Implemented Repository Contracts
 
-- **`TaskRepository`**:
+- **`TaskRepository`** (`RoomTaskRepository(taskDao, taskListDao)`):
+  - `observeTodayTasks(todayIso: String): Flow<List<Task>>` *(tasks due today + overdue active tasks; excludes overdue completed tasks)*
   - `observeAllTasks(): Flow<List<Task>>`
-  - `observeTasksForToday(todayIso: String): Flow<List<Task>>` *(includes tasks due today + optionally overdue incomplete tasks clearly grouped, or exact today definition per Phase 2/3)*
-  - `observeUpcomingTasks(todayIso: String): Flow<List<Task>>`
-  - `observeCompletedTasks(): Flow<List<Task>>`
   - `observeTasksByList(listId: String): Flow<List<Task>>`
+  - `observeUnassignedTasks(): Flow<List<Task>>`
   - `observeTaskById(taskId: String): Flow<Task?>`
-  - `upsertTask(task: Task)`
+  - `upsertTask(task: Task)` *(sanitizes stale/deleted `listId` to `null` via `TaskListDao.existsById`)*
   - `setTaskCompleted(taskId: String, completed: Boolean, timestamp: Long)`
+  - `moveTaskToList(taskId: String, listId: String?, timestamp: Long)` *(sanitizes stale/deleted `listId` to `null`)*
   - `deleteTask(taskId: String)`
-- **`TaskListRepository`**:
-  - `observeListsWithCounts(): Flow<List<TaskListWithStats>>`
+- **`TaskListRepository`** (`RoomTaskListRepository(taskListDao)`):
+  - `observeAllLists(): Flow<List<TaskList>>`
   - `observeListById(listId: String): Flow<TaskList?>`
-  - `createList(list: TaskList)`
+  - `ensureDefaultListsSeeded()` *(mutex-guarded, idempotent first-run seeding)*
+  - `createList(name: String, iconKey: String, accentKey: String, now: Long): TaskList`
   - `updateList(list: TaskList)`
   - `deleteList(listId: String)`
-- **`SettingsRepository`**:
+- **`SettingsRepository`** (`DataStoreSettingsRepository` + `InMemorySettingsRepository`):
   - `preferencesFlow: Flow<UserPreferences>`
+  - `themeModeFlow: Flow<ThemeMode>`
   - `setThemeMode(mode: ThemeMode)`
   - `setDefaultListId(listId: String?)`
   - `setStartOfWeek(startOfWeek: StartOfWeek)`
-  - `setConfirmBeforeDelete(enabled: Boolean)`
+  - `setConfirmBeforeDelete(confirm: Boolean)`
 
 ---
 
-## 6. V2 Schema Extensibility Plan (Do Not Implement in V1)
+## 6. ViewModels & Data-Integrity Rules
+
+| ViewModel | Responsibility |
+|-----------|----------------|
+| `ThemeViewModel` | Root `themeMode` and `userPreferences` `StateFlow` bound in `MainActivity` |
+| `TodayViewModel` | Today + overdue active tasks, daily completion progress, CRUD, Undo delete buffer |
+| `UpcomingViewModel` | 14-day date strip counts, chronological grouping (Tomorrow, Future dates, No due date), completed future toggle |
+| `ListsViewModel` | List overview summaries with per-list counts/progress, unassigned summary, create/edit/delete lists |
+| `ListDetailViewModel` | Single list (or `__unassigned__`) task sections, inline CRUD, list rename, move-to-list |
+| `CompletedViewModel` | Completed archive + unified `TaskQueryEngine` search, status/priority/list filtering, sorting, restore |
+| `TaskDetailViewModel` | Full single-task observation, `Mutex`-serialized rapid completion toggle, edit & delete |
+| `SettingsViewModel` | Live Appearance, Default list (gracefully resolved), Start of week, Confirm-before-delete preferences |
+
+### Enforced Data-Integrity Invariants (Verified in Phase 10)
+1. **Zero FK Crashes on Undo/Move**: `RoomTaskRepository` validates non-null `listId` against `TaskListDao.existsById()` before writing.
+2. **No Stale List Filters**: `CompletedViewModel` automatically resets `filterState.listId` to `null` if a currently filtered list is deleted.
+3. **Deterministic Rapid Toggles**: `TaskDetailViewModel.toggleCompletion()` uses a `Mutex` and reads fresh Room state (`observeTaskById(taskId).first()`) so rapid taps never drop state changes.
+4. **No Duplicate Flow Collectors on Retry**: All 6 data ViewModels cancel any active observation `Job` before restarting collection in `retry()`.
+5. **Immutable Identity & Timestamps**: Task edits preserve `id` and `createdAt` while advancing `updatedAt`; reopening clears `completedAt` to `null`.
+
+---
+
+## 7. V2 Schema Extensibility Plan (Do Not Implement in V1)
 
 The V1 schema is explicitly designed so future V2 features require only additive Room migrations (`Migration(1, 2)`):
 - **Subtasks**: New `subtasks(id, taskId FK CASCADE, title, completed, sortOrder)` table.
