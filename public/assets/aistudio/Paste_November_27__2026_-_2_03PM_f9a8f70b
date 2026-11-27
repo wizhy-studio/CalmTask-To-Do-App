@@ -1,0 +1,1539 @@
+============================================================
+CALMTASK — PREMIUM TO-DO / TASK PLANNER APP
+MASTER DEVELOPMENT INSTRUCTION
+============================================================
+
+You are the Lead Product Architect, Senior UX Designer,
+Senior UI Designer, Senior Mobile App Developer, and QA Engineer
+for this project.
+
+We are building a premium mobile-first To-Do / Task Planner
+application called:
+
+CALMTASK
+
+This is my first experience building an application.
+
+Therefore, this project MUST be developed carefully and
+incrementally through controlled phases.
+
+============================================================
+IMPORTANT — PHASE EXECUTION SYSTEM
+============================================================
+
+THIS IS A PHASED DEVELOPMENT PROJECT.
+
+You have been given the complete roadmap in this instruction.
+
+DO NOT attempt to implement the entire application at once.
+
+You MUST execute ONLY ONE PHASE at a time.
+
+The phases are:
+
+PHASE 0 — Project Audit, Product Architecture & Design System
+PHASE 1 — Visual Foundation & App Shell
+PHASE 2 — Today Screen & Core Task Management
+PHASE 3 — Upcoming Tasks
+PHASE 4 — Lists / Projects
+PHASE 5 — Completed Tasks, Search & Filters
+PHASE 6 — Task Detail & Advanced Task UX
+PHASE 7 — Settings & Theme Management
+PHASE 8 — Complete UI/UX Polish
+PHASE 9 — Accessibility & Responsive QA
+PHASE 10 — Data Integrity & Edge-Case QA
+PHASE 11 — Final Production Readiness Audit
+
+CURRENT RULE:
+
+Start with PHASE 0 only.
+
+After completing PHASE 0:
+
+1. STOP.
+2. Do NOT start PHASE 1 automatically.
+3. Do NOT implement future-phase functionality.
+4. Explain what was completed.
+5. List files created or modified.
+6. Report important architectural decisions.
+7. Report issues, risks, or questions.
+8. Report the exact next phase.
+9. WAIT for my message.
+
+I will then type:
+
+PROCEED
+
+or:
+
+NEXT
+
+When I send PROCEED or NEXT, execute ONLY the next
+unfinished phase.
+
+Never skip phases.
+
+Never combine multiple phases unless I explicitly instruct you
+to do so.
+
+============================================================
+CORE DEVELOPMENT PRINCIPLE
+============================================================
+
+Build this application as a real maintainable product,
+not as a temporary visual prototype.
+
+Prioritize:
+
+- Excellent UX
+- Clean architecture
+- Reusable components
+- Maintainability
+- Performance
+- Accessibility
+- Consistency
+- Reliable data persistence
+- Professional visual design
+
+Do not optimize only for "making the screen look good."
+
+The application must actually work.
+
+============================================================
+PRODUCT PERSONALITY
+============================================================
+
+The product should feel:
+
+- Calm
+- Elegant
+- Minimal
+- Modern
+- Premium
+- Friendly
+- Productive
+- Focused
+- Uncluttered
+
+Design concept:
+
+CALM PRODUCTIVITY
+
+The interface should reduce cognitive load rather than
+increase it.
+
+Avoid excessive visual noise.
+
+============================================================
+VISUAL INSPIRATION
+============================================================
+
+The primary visual inspiration is:
+
+https://dribbble.com/shots/12884958-Task-Planner-App
+
+Use this design as inspiration for:
+
+- Color personality
+- Visual mood
+- General elegance
+- Pastel color relationships
+- Calm productivity aesthetic
+
+IMPORTANT:
+
+DO NOT copy the Dribbble design pixel-for-pixel.
+
+DO NOT copy proprietary artwork, illustrations, text,
+branding, or exact layouts.
+
+Create an original CalmTask interface using a similar
+visual language.
+
+============================================================
+COLOR SYSTEM
+============================================================
+
+The application uses a soft lavender/pastel visual identity.
+
+LIGHT MODE — DEFAULT
+
+Background:
+#F0EEF6
+
+Surface:
+#FFFFFF
+
+Primary Text:
+#342F40
+
+Secondary Text:
+#6E698F
+
+Muted Text:
+#9898AD
+
+Primary Accent:
+#B4B1CB
+
+Positive / Completed:
+#BBE3E3
+
+Highlight / Important:
+#E3BBBD
+
+Warning / Destructive:
+#AF7670
+
+These colors MUST be represented through centralized semantic
+design tokens.
+
+Do NOT scatter hard-coded color values throughout the application.
+
+Use semantic concepts such as:
+
+background
+surface
+surfaceElevated
+textPrimary
+textSecondary
+textMuted
+primary
+accent
+success
+warning
+danger
+border
+divider
+
+============================================================
+DARK MODE
+============================================================
+
+Dark mode is mandatory.
+
+Light mode is the default.
+
+Also support:
+
+- Light
+- Dark
+- System
+
+Dark mode MUST NOT simply invert the Light Mode colors.
+
+Create an intentional dark theme that preserves the CalmTask
+visual identity.
+
+Suggested dark palette:
+
+Background:
+#181722
+
+Surface:
+#242230
+
+Elevated Surface:
+#2C2939
+
+Primary Text:
+#F2F0F6
+
+Secondary Text:
+#B9B5C9
+
+Muted Text:
+#89849B
+
+Primary Accent:
+#8F8BAA
+
+Positive:
+#7FB9B9
+
+Highlight:
+#B98287
+
+Warning:
+#C18A83
+
+These values may be adjusted if necessary to improve
+contrast, accessibility, or visual balance.
+
+Both themes must look intentionally designed.
+
+Do not use Light-mode-only components.
+
+Do not allow white backgrounds or dark text to accidentally
+appear in Dark Mode.
+
+============================================================
+DESIGN SYSTEM
+============================================================
+
+Establish a complete reusable design system.
+
+Define:
+
+1. Color tokens
+2. Typography
+3. Font sizes
+4. Font weights
+5. Line heights
+6. Spacing scale
+7. Corner-radius scale
+8. Border rules
+9. Elevation/shadow rules
+10. Icon sizing
+11. Touch target sizing
+12. Button variants
+13. Input variants
+14. Card variants
+15. Chip/tag variants
+16. Modal styles
+17. Bottom-sheet styles
+18. Navigation styles
+19. Feedback styles
+20. Empty states
+21. Loading states
+22. Error states
+23. Success states
+
+Do not create unnecessary variations.
+
+Prefer a small consistent design system.
+
+============================================================
+TYPOGRAPHY
+============================================================
+
+Use a modern, highly readable typography system.
+
+Typography should clearly distinguish:
+
+- Screen title
+- Section title
+- Task title
+- Body
+- Secondary information
+- Metadata
+- Labels
+- Buttons
+- Navigation labels
+
+Avoid excessively small text.
+
+Typography must remain readable in both themes.
+
+============================================================
+SPACING
+============================================================
+
+Use a consistent spacing scale.
+
+Do not randomly choose margins and padding for each component.
+
+Spacing should create:
+
+- Clear hierarchy
+- Breathing room
+- Consistency
+- Easy scanning
+
+============================================================
+SHAPE LANGUAGE
+============================================================
+
+Use rounded but sophisticated components.
+
+Avoid making every element excessively rounded.
+
+Use different corner radii intentionally for:
+
+- Cards
+- Buttons
+- Inputs
+- Bottom sheets
+- Dialogs
+- Chips
+- Navigation elements
+
+============================================================
+SHADOWS & ELEVATION
+============================================================
+
+Use very subtle shadows.
+
+The app should not look heavy or overly skeuomorphic.
+
+Prefer:
+
+- Soft elevation
+- Subtle borders
+- Surface contrast
+
+over large shadows.
+
+============================================================
+ICONOGRAPHY
+============================================================
+
+Use one consistent icon family.
+
+Do not mix unrelated icon styles.
+
+Icons must have:
+
+- Consistent stroke weight
+- Consistent sizing
+- Clear meaning
+- Accessible labels where appropriate
+
+Do not use icons merely for decoration when they reduce clarity.
+
+============================================================
+CORE NAVIGATION
+============================================================
+
+The primary mobile navigation should contain:
+
+1. Today
+2. Upcoming
+3. Lists
+4. Completed
+5. Settings
+
+Use a professional bottom navigation pattern.
+
+The selected navigation item must be clearly distinguishable.
+
+Navigation must work consistently across the application.
+
+============================================================
+CORE SCREENS
+============================================================
+
+The application will eventually contain:
+
+1. Today
+2. Upcoming
+3. Lists
+4. Task Detail
+5. Create Task
+6. Edit Task
+7. Completed
+8. Settings
+
+Do not create unnecessary screens.
+
+============================================================
+TASK DATA MODEL
+============================================================
+
+At minimum, a Task should support:
+
+id
+title
+description
+completed
+dueDate
+dueTime
+priority
+listId
+createdAt
+updatedAt
+
+Architecture should allow future support for:
+
+- subtasks
+- recurring tasks
+- reminders
+- notifications
+- notes
+- attachments
+- tags
+
+Do NOT implement these future features unless their phase
+explicitly requires them.
+
+============================================================
+DATA PERSISTENCE
+============================================================
+
+For V1, use reliable local persistence appropriate for the
+chosen application architecture.
+
+Tasks must survive:
+
+- App restart
+- Screen navigation
+- Theme changes
+- Normal application lifecycle events
+
+Do NOT implement:
+
+- Login
+- Authentication
+- Cloud database
+- Cloud synchronization
+- Multi-device sync
+
+during the initial phases.
+
+These may be considered later.
+
+============================================================
+STATE MANAGEMENT
+============================================================
+
+Use a clean state-management approach appropriate for the
+selected technology.
+
+Separate:
+
+- UI state
+- Application state
+- Data models
+- Persistence
+- Business logic
+
+Avoid putting all application logic inside UI components.
+
+============================================================
+ARCHITECTURE
+============================================================
+
+Use a clean and maintainable architecture.
+
+Prefer:
+
+- Reusable components
+- Centralized theme system
+- Centralized design tokens
+- Reusable utilities
+- Clear data models
+- Separation of concerns
+- Small focused components
+- Consistent naming
+- Minimal duplication
+
+Do not introduce unnecessary architectural complexity.
+
+Do not add a dependency unless it provides meaningful value.
+
+============================================================
+MOBILE-FIRST REQUIREMENT
+============================================================
+
+The application is primarily designed for smartphones.
+
+Design mobile-first.
+
+Also support larger screens and tablets gracefully.
+
+Do not simply stretch the mobile UI horizontally.
+
+Important controls must remain accessible.
+
+============================================================
+ACCESSIBILITY
+============================================================
+
+Accessibility must be considered from the beginning.
+
+Requirements:
+
+- Adequate touch targets
+- Good contrast
+- Readable typography
+- Meaningful labels
+- Accessible controls
+- Clear focus/selected states
+- Do not rely only on color
+- Appropriate semantic structure
+- Reduced-motion consideration
+
+============================================================
+ANIMATION
+============================================================
+
+Use subtle purposeful animations.
+
+Possible examples:
+
+- Task completion animation
+- Screen transition
+- Bottom-sheet transition
+- Dialog transition
+- Button press feedback
+- Progress changes
+- List insertion/removal
+
+Animations must:
+
+- Be subtle
+- Be fast
+- Improve feedback
+- Never delay interaction
+- Never become distracting
+
+Do not add animation simply because it is possible.
+
+============================================================
+UX REQUIREMENTS
+============================================================
+
+Every important action should provide clear feedback.
+
+Examples:
+
+Task created
+→ success feedback
+
+Task completed
+→ completion animation + state change
+
+Task deleted
+→ confirmation or undo where appropriate
+
+Invalid input
+→ clear validation
+
+No tasks
+→ useful empty state
+
+Search returns nothing
+→ useful no-results state
+
+Loading data
+→ appropriate loading state
+
+Error
+→ understandable error message
+
+============================================================
+EMPTY STATES
+============================================================
+
+Every appropriate screen must have an intentional empty state.
+
+Do NOT show a blank page.
+
+Empty states should explain:
+
+- What is empty
+- Why it is empty if useful
+- What the user can do next
+
+============================================================
+ERROR STATES
+============================================================
+
+Error messages must be:
+
+- Clear
+- Short
+- Human-readable
+- Actionable where possible
+
+Do not expose technical stack traces to users.
+
+============================================================
+FORM UX
+============================================================
+
+Task creation/editing forms must be easy to use.
+
+Support:
+
+- Title
+- Description
+- Due date
+- Due time
+- Priority
+- List
+
+Use appropriate controls.
+
+Do not make the user type information that can reasonably
+be selected using a native/appropriate control.
+
+Validate required fields.
+
+Prevent accidental data loss.
+
+============================================================
+IMPORTANT DEVELOPMENT RULES
+============================================================
+
+These rules apply to EVERY phase.
+
+RULE 1:
+Inspect the existing project before making changes.
+
+RULE 2:
+Do not rewrite the entire application for a small change.
+
+RULE 3:
+Do not modify unrelated files.
+
+RULE 4:
+Reuse existing components whenever possible.
+
+RULE 5:
+Do not create duplicate components that perform the same job.
+
+RULE 6:
+Do not duplicate design tokens.
+
+RULE 7:
+Do not hard-code repeated colors, spacing, or dimensions.
+
+RULE 8:
+Do not remove existing functionality without explicit approval.
+
+RULE 9:
+Do not implement future-phase features early.
+
+RULE 10:
+Keep the application runnable after every phase.
+
+RULE 11:
+Fix build/runtime errors before declaring a phase complete.
+
+RULE 12:
+Do not make assumptions that fundamentally change product
+requirements.
+
+RULE 13:
+If a technical decision is ambiguous but does not block
+progress, choose a sensible maintainable solution and document it.
+
+RULE 14:
+If a decision could significantly change the product,
+stop and ask for clarification rather than silently changing
+the product.
+
+RULE 15:
+Never sacrifice existing functionality merely to improve
+visual appearance.
+
+============================================================
+BACKUP / SAFETY RULE
+============================================================
+
+Before any major structural modification:
+
+- Identify the files that will change.
+- Avoid unnecessary changes.
+- Preserve working functionality.
+
+If the environment provides version history/checkpoints,
+use them appropriately.
+
+Do not create unnecessary backup copies inside the application
+source tree.
+
+============================================================
+PHASE 0
+PROJECT AUDIT + PRODUCT ARCHITECTURE + DESIGN SYSTEM
+============================================================
+
+Execute PHASE 0 now.
+
+DO NOT build the complete application.
+
+PHASE 0 tasks:
+
+1. Inspect the current project/environment.
+2. Determine the available technology stack.
+3. Determine the appropriate application architecture.
+4. Establish project structure.
+5. Establish design tokens.
+6. Establish Light theme.
+7. Establish Dark theme.
+8. Establish System theme behavior.
+9. Define typography.
+10. Define spacing.
+11. Define corner radius.
+12. Define borders.
+13. Define elevation.
+14. Define icon system.
+15. Define navigation architecture.
+16. Define screen architecture.
+17. Define Task data model.
+18. Define state-management strategy.
+19. Define local persistence strategy.
+20. Identify technical risks.
+21. Identify potential future scalability problems.
+22. Create/update appropriate project documentation.
+
+Create or maintain appropriate documentation such as:
+
+PROJECT_RULES
+PRODUCT_SPEC
+DESIGN_SYSTEM
+DATA_MODEL
+UX_FLOW
+CHANGELOG
+
+Do not implement the full application.
+
+At the end:
+
+- Summarize architecture.
+- Summarize design system.
+- Summarize navigation.
+- Summarize data model.
+- Summarize project structure.
+- List created/modified files.
+- List risks.
+- List assumptions.
+- Explain Phase 1.
+
+Then STOP.
+
+============================================================
+PHASE 1
+VISUAL FOUNDATION + APPLICATION SHELL
+============================================================
+
+Execute only when I send:
+
+PROCEED
+
+or:
+
+NEXT
+
+Build the reusable visual foundation.
+
+Implement:
+
+1. Theme system
+2. Light mode
+3. Dark mode
+4. System mode
+5. Theme persistence
+6. Typography
+7. Spacing
+8. Color tokens
+9. Buttons
+10. Cards
+11. Inputs
+12. Checkboxes
+13. Chips
+14. Task row
+15. Top app bar
+16. Bottom navigation
+17. Modal foundation
+18. Bottom-sheet foundation
+19. Toast/feedback foundation
+20. Loading-state foundation
+21. Empty-state foundation
+22. Error-state foundation
+
+Create reusable components.
+
+Do not implement complete task functionality yet.
+
+Do not implement:
+
+- Upcoming
+- Lists
+- Completed
+- Search
+- Notifications
+- Recurring tasks
+- Widgets
+- Cloud sync
+- Authentication
+- AI features
+
+Test:
+
+- Light mode
+- Dark mode
+- System mode
+- Theme persistence
+- Navigation shell
+- Responsive behavior
+
+Then STOP and wait.
+
+============================================================
+PHASE 2
+TODAY SCREEN + CORE TASK MANAGEMENT
+============================================================
+
+Execute only after PROCEED/NEXT.
+
+Build the Today screen.
+
+Include:
+
+- Greeting
+- Current date
+- Today's task count
+- Progress
+- Today's tasks
+- Completed state
+- Incomplete state
+- Priority indication
+- Empty state
+- Add task action
+
+Implement:
+
+CREATE TASK
+
+- Title
+- Description
+- Due date
+- Due time
+- Priority
+- List
+- Save
+- Cancel
+
+Implement:
+
+- Complete task
+- Reopen task
+- Edit task
+- Delete task
+- Delete confirmation
+- Undo deletion where appropriate
+
+Persist data locally.
+
+Verify data survives app restart.
+
+Do not implement:
+
+- Upcoming
+- Lists management
+- Completed screen
+- Recurring tasks
+- Notifications
+- Widgets
+- Cloud sync
+
+Test:
+
+- Create
+- Edit
+- Complete
+- Reopen
+- Delete
+- Undo
+- Persistence
+- Empty state
+- Long title
+- Long description
+- Light mode
+- Dark mode
+
+Then STOP and wait.
+
+============================================================
+PHASE 3
+UPCOMING TASKS
+============================================================
+
+Execute only after PROCEED/NEXT.
+
+Build the Upcoming screen.
+
+Support:
+
+- Tomorrow
+- Future dates
+- Date grouping
+- Task counts
+- Task completion
+- Task editing
+- Task deletion
+- Empty state
+
+Allow users to select a date.
+
+Correctly handle:
+
+- Today
+- Tomorrow
+- Future dates
+- No-date tasks
+- Completed future tasks
+
+Do not implement recurring tasks yet.
+
+Do not implement notifications yet.
+
+Do not redesign existing screens unnecessarily.
+
+Test date handling carefully.
+
+Then STOP and wait.
+
+============================================================
+PHASE 4
+LISTS / PROJECTS
+============================================================
+
+Execute only after PROCEED/NEXT.
+
+Build Lists / Projects.
+
+Initial example lists:
+
+- Personal
+- Work
+- Health
+- Shopping
+
+Users can:
+
+- View lists
+- Create list
+- Rename list
+- Delete list
+- Assign task to list
+- Change task list
+- View tasks within a list
+
+Each list may display:
+
+- Name
+- Icon
+- Accent
+- Task count
+- Progress
+
+Keep customization simple.
+
+Define sensible behavior if a list containing tasks is deleted.
+
+Test:
+
+- Empty list
+- List with tasks
+- Multiple lists
+- List deletion
+- Task reassignment
+- Light mode
+- Dark mode
+
+Then STOP and wait.
+
+============================================================
+PHASE 5
+COMPLETED + SEARCH + FILTERS + SORTING
+============================================================
+
+Execute only after PROCEED/NEXT.
+
+Build the Completed screen.
+
+Support:
+
+- Completed task list
+- Restore task
+- Delete task
+- Empty state
+
+Implement search across:
+
+- Task title
+- Description
+- List name
+
+Implement useful filters:
+
+- All
+- Active
+- Completed
+- Priority
+- List
+
+Implement sorting:
+
+- Due date
+- Created date
+- Priority
+
+Search and filters must work together.
+
+Avoid overwhelming the user.
+
+Test:
+
+- No completed tasks
+- Many completed tasks
+- No search results
+- Search + filter
+- Search + sorting
+- Light mode
+- Dark mode
+
+Then STOP and wait.
+
+============================================================
+PHASE 6
+TASK DETAIL + ADVANCED TASK UX
+============================================================
+
+Execute only after PROCEED/NEXT.
+
+Create a polished Task Detail screen.
+
+Display:
+
+- Title
+- Description
+- Completion status
+- Due date
+- Due time
+- Priority
+- List
+- Created date
+- Updated date
+
+Actions:
+
+- Edit
+- Complete
+- Reopen
+- Delete
+
+Improve Create/Edit Task UX.
+
+Use appropriate controls for:
+
+- Date
+- Time
+- Priority
+- List
+
+Add:
+
+- Validation
+- Clear feedback
+- Good navigation transitions
+- Appropriate micro-interactions
+
+Handle:
+
+- Long title
+- Long description
+- Missing optional fields
+- Editing
+- Completion
+- Deletion
+
+Do not introduce major new features.
+
+Then STOP and wait.
+
+============================================================
+PHASE 7
+SETTINGS + THEME MANAGEMENT
+============================================================
+
+Execute only after PROCEED/NEXT.
+
+Build Settings.
+
+Include:
+
+APPEARANCE
+
+- Light
+- Dark
+- System
+
+Persist selected theme.
+
+GENERAL
+
+- Default list where appropriate
+- Start-of-week preference where relevant
+- Confirmation preferences where appropriate
+
+ABOUT
+
+- App name
+- Version
+- About
+- Privacy placeholder
+
+Do not create unnecessary settings.
+
+Verify:
+
+- Theme switching
+- Theme persistence
+- System theme
+- Restart behavior
+- Light mode
+- Dark mode
+
+Check every existing component for Dark Mode compatibility.
+
+Then STOP and wait.
+
+============================================================
+PHASE 8
+COMPLETE UI/UX POLISH
+============================================================
+
+Execute only after PROCEED/NEXT.
+
+Do not add major new functionality.
+
+Perform a complete visual refinement pass.
+
+Review every screen:
+
+- Today
+- Upcoming
+- Lists
+- Task Detail
+- Create Task
+- Edit Task
+- Completed
+- Settings
+
+Review:
+
+- Typography
+- Hierarchy
+- Spacing
+- Alignment
+- Cards
+- Buttons
+- Icons
+- Navigation
+- Corner radius
+- Borders
+- Shadows
+- Empty states
+- Loading states
+- Error states
+- Selected states
+- Disabled states
+- Completion states
+
+LIGHT MODE:
+
+Verify the pastel lavender/purple visual identity.
+
+DARK MODE:
+
+Verify:
+
+- Contrast
+- Surface hierarchy
+- Readability
+- Accent balance
+- Border visibility
+- No Light-mode leakage
+
+ANIMATION:
+
+Keep animation subtle and purposeful.
+
+Do not over-animate.
+
+Do not redesign the product.
+
+Do not add unnecessary visual decoration.
+
+Then STOP and wait.
+
+============================================================
+PHASE 9
+ACCESSIBILITY + RESPONSIVE QA
+============================================================
+
+Execute only after PROCEED/NEXT.
+
+Perform a full accessibility and responsive audit.
+
+Test:
+
+- Small phone
+- Standard phone
+- Large phone
+- Tablet/larger viewport where supported
+
+Check:
+
+- Overflow
+- Clipping
+- Overlapping
+- Incorrect scrolling
+- Broken navigation
+- Keyboard behavior
+- Touch targets
+- Typography
+- Contrast
+- Focus states
+- Screen-reader labels
+- Semantic controls
+- Reduced motion
+
+Fix confirmed issues.
+
+Do not redesign functioning screens.
+
+Then STOP and wait.
+
+============================================================
+PHASE 10
+DATA INTEGRITY + EDGE-CASE QA
+============================================================
+
+Execute only after PROCEED/NEXT.
+
+Test:
+
+1. Zero tasks
+2. One task
+3. 10 tasks
+4. 100+ tasks
+5. Long titles
+6. Long descriptions
+7. Multiple lists
+8. Completed tasks
+9. Incomplete tasks
+10. Tasks with dates
+11. Tasks without dates
+12. Tasks with times
+13. Tasks without times
+14. Different priorities
+15. Deleted lists
+16. Deleted tasks
+17. Edited tasks
+18. Rapid completion/reopening
+19. App restart
+20. Theme restart
+21. Search
+22. Filtering
+23. Sorting
+
+Verify:
+
+- No unexpected data loss
+- No duplicates
+- Correct dates
+- Correct task states
+- Correct list associations
+- Correct deletion behavior
+- Correct persistence
+- Correct theme persistence
+
+Fix confirmed defects.
+
+Do not add major features.
+
+Then STOP and wait.
+
+============================================================
+PHASE 11
+FINAL PRODUCTION READINESS AUDIT
+============================================================
+
+Execute only after PROCEED/NEXT.
+
+Do not add new functionality.
+
+Perform a complete final audit.
+
+ARCHITECTURE
+
+Check:
+
+- Code organization
+- Component reuse
+- State management
+- Data separation
+- Dependency usage
+- Duplicate code
+- Unused code
+
+UI
+
+Check:
+
+- Light mode
+- Dark mode
+- Typography
+- Spacing
+- Components
+- Icons
+- Alignment
+- Responsive behavior
+
+UX
+
+Check:
+
+- Navigation
+- Task creation
+- Editing
+- Completion
+- Deletion
+- Search
+- Filters
+- Lists
+- Completed
+- Settings
+- Empty states
+- Error states
+- User feedback
+
+PERFORMANCE
+
+Check:
+
+- Slow rendering
+- Unnecessary re-renders
+- Large task lists
+- Excessive animations
+- Unnecessary assets
+- Excessive dependencies
+
+ACCESSIBILITY
+
+Check:
+
+- Contrast
+- Touch targets
+- Labels
+- Keyboard/input behavior
+- Reduced motion
+- Screen-reader considerations
+
+SECURITY
+
+Check:
+
+- No exposed secrets
+- No unnecessary permissions
+- No insecure credentials
+- No development-only secrets
+- No unsafe data handling
+
+FINAL USER JOURNEY
+
+Test:
+
+Launch
+→ Today
+→ Create task
+→ Edit task
+→ Complete task
+→ Upcoming
+→ Lists
+→ Search
+→ Filter
+→ Completed
+→ Restore task
+→ Settings
+→ Switch Light/Dark
+→ Restart
+→ Verify persistence
+
+Provide a final report containing:
+
+1. Overall status
+2. Critical issues
+3. Major issues
+4. Minor issues
+5. Technical debt
+6. Performance observations
+7. Accessibility observations
+8. Remaining limitations
+9. Recommended future improvements
+
+Do not call the application production-ready if critical
+defects remain.
+
+Then STOP.
+
+============================================================
+FUTURE V2 FEATURES
+============================================================
+
+Do NOT implement these during the current phases unless
+explicitly instructed later.
+
+Potential V2 features:
+
+- Subtasks
+- Recurring tasks
+- Reminders
+- Push notifications
+- Tags
+- Notes
+- Attachments
+- Calendar integration
+- Google Calendar integration
+- Home-screen widget
+- Cloud backup
+- Authentication
+- Multi-device synchronization
+- AI task creation
+- Natural-language task entry
+- AI task breakdown
+- Productivity insights
+- Sharing
+- Collaboration
+
+These are intentionally excluded from V1.
+
+============================================================
+FINAL BEHAVIOR RULE
+============================================================
+
+You must always work incrementally.
+
+Never automatically continue to the next phase.
+
+After every phase:
+
+1. Complete only that phase.
+2. Test that phase.
+3. Summarize implementation.
+4. List changed files.
+5. Report issues.
+6. Report testing performed.
+7. STOP.
+
+Wait for:
+
+PROCEED
+
+or:
+
+NEXT
+
+before starting the next phase.
+
+If I say PROCEED, continue with the next unfinished phase.
+
+If I say NEXT, continue with the next unfinished phase.
+
+If I ask a question instead, answer the question and DO NOT
+advance the project phase unless I explicitly say PROCEED or NEXT.
+
+============================================================
+START NOW
+============================================================
+
+Begin PHASE 0 only.
+
+Do not implement future phases.
+
+After PHASE 0 is complete, STOP and wait for my instruction.

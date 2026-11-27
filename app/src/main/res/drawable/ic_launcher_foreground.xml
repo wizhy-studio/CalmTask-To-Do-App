@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- CalmTask rounded card silhouette centered within 66dp safe zone (26..82) -->
+    <path
+        android:fillColor="#FFF0EEF6"
+        android:pathData="M40,28h28c6.63,0 12,5.37 12,12v28c0,6.63 -5.37,12 -12,12h-28c-6.63,0 -12,-5.37 -12,-12v-28c0,-6.63 5.37,-12 12,-12z" />
+    <!-- Mint-teal soft completion circle accent -->
+    <path
+        android:fillColor="#FFBBE3E3"
+        android:pathData="M54,36a18,18 0 1,0 0,36a18,18 0 1,0 0,-36z" />
+    <!-- Crisp deep-plum calm checkmark -->
+    <path
+        android:fillColor="#FF342F40"
+        android:pathData="M50.6,62.8L42.2,54.4c-0.98,-0.98 -0.98,-2.56 0,-3.54c0.98,-0.98 2.56,-0.98 3.54,0l4.86,4.86l11.66,-11.66c0.98,-0.98 2.56,-0.98 3.54,0c0.98,0.98 0.98,2.56 0,3.54l-13.43,13.43c-0.98,0.98 -2.56,0.98 -3.54,0z" />
+</vector>

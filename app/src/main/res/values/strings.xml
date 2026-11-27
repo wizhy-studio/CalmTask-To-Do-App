@@ -1,0 +1,310 @@
+<resources>
+    <string name="app_name">CalmTask</string>
+
+    <!-- Primary Navigation -->
+    <string name="nav_today">Today</string>
+    <string name="nav_upcoming">Upcoming</string>
+    <string name="nav_lists">Lists</string>
+    <string name="nav_completed">Completed</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Common Accessibility & Actions -->
+    <string name="cd_navigate_back">Navigate back</string>
+    <string name="cd_clear_input">Clear text</string>
+    <string name="cd_search_icon">Search</string>
+    <string name="cd_add_task">Add new task</string>
+    <string name="cd_task_complete">Mark task complete</string>
+    <string name="cd_task_reopen">Mark task incomplete</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_confirm">Confirm</string>
+    <string name="action_retry">Try again</string>
+    <string name="action_close">Close</string>
+    <string name="action_undo">Undo</string>
+
+    <!-- Priority Labels -->
+    <string name="priority_low">Low</string>
+    <string name="priority_medium">Medium</string>
+    <string name="priority_high">High</string>
+
+    <!-- Theme Appearance -->
+    <string name="theme_section_title">Appearance</string>
+    <string name="theme_section_subtitle">Choose how CalmTask looks on your device</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_system">System</string>
+    <string name="theme_saved_feedback">Theme updated to %1$s</string>
+
+    <!-- Phase 1 Shell & Visual Foundation Preview -->
+    <string name="shell_today_subtitle">Calm productivity foundation</string>
+    <string name="shell_foundation_title">Visual Foundation</string>
+    <string name="shell_foundation_desc">Phase 1 establishes themes, tokens, reusable components, and adaptive navigation. Full task management arrives in Phase 2.</string>
+    <string name="shell_preview_buttons">Buttons &amp; Actions</string>
+    <string name="shell_preview_primary_btn">Primary</string>
+    <string name="shell_preview_secondary_btn">Secondary</string>
+    <string name="shell_preview_tonal_btn">Tonal</string>
+    <string name="shell_preview_destructive_btn">Delete</string>
+    <string name="shell_preview_inputs">Inputs &amp; Chips</string>
+    <string name="shell_preview_input_label">Quick note preview</string>
+    <string name="shell_preview_input_placeholder">Type to test input styling…</string>
+    <string name="shell_preview_search_placeholder">Search preview…</string>
+    <string name="shell_preview_task_row">Task Row Component</string>
+    <string name="shell_sample_task_title">Review weekly calm priorities</string>
+    <string name="shell_sample_task_desc">Tap the circle to preview completion feedback</string>
+    <string name="shell_sample_task_due">Today, 10:00 AM</string>
+    <string name="shell_sample_task_list">Personal</string>
+    <string name="shell_preview_overlays">Overlays &amp; Feedback</string>
+    <string name="shell_open_dialog">Preview Dialog</string>
+    <string name="shell_open_sheet">Preview Sheet</string>
+    <string name="shell_show_snackbar">Preview Toast</string>
+    <string name="shell_dialog_title">Confirm Action</string>
+    <string name="shell_dialog_message">This reusable CalmTask confirmation modal adapts cleanly to both Light and Dark themes.</string>
+    <string name="shell_sheet_title">Calm Bottom Sheet</string>
+    <string name="shell_sheet_body">This modal bottom sheet foundation respects keyboard and navigation bar insets and will power task creation in Phase 2.</string>
+    <string name="shell_snackbar_message">Calm feedback toast displayed</string>
+    <string name="shell_preview_states">State Foundations</string>
+    <string name="shell_state_loading">Loading</string>
+    <string name="shell_state_empty">Empty</string>
+    <string name="shell_state_error">Error</string>
+    <string name="shell_loading_label">Preparing your calm workspace…</string>
+    <string name="shell_empty_title">All clear for now</string>
+    <string name="shell_empty_desc">Empty states guide you gently on what to do next instead of showing a blank page.</string>
+    <string name="shell_error_title">Something went gently sideways</string>
+    <string name="shell_error_desc">We could not load this section right now. Please try again.</string>
+
+    <!-- Phase 1 Shell Placeholders for Future Tabs -->
+    <string name="placeholder_upcoming_title">Upcoming arrives in Phase 3</string>
+    <string name="placeholder_upcoming_desc">Tomorrow, future dates, date selection, and chronological task grouping will live here.</string>
+    <string name="placeholder_lists_title">Lists arrive in Phase 4</string>
+    <string name="placeholder_lists_desc">Organize tasks across Personal, Work, Health, Shopping, and custom lists with progress tracking.</string>
+    <string name="placeholder_completed_title">Completed &amp; Search arrive in Phase 5</string>
+    <string name="placeholder_completed_desc">Browse completed tasks, restore finished items, and search, filter, and sort across everything.</string>
+    <string name="placeholder_settings_more_title">More settings arrive in Phase 7</string>
+    <string name="placeholder_settings_more_desc">Default list, start of week, confirmation preferences, and About details will be added in Phase 7.</string>
+
+    <!-- Phase 2: Today Screen & Core Task Management -->
+    <string name="greeting_morning">Good morning</string>
+    <string name="greeting_afternoon">Good afternoon</string>
+    <string name="greeting_evening">Good evening</string>
+    <string name="today_progress_title">Today\'s focus</string>
+    <string name="today_progress_summary">%1$d of %2$d completed</string>
+    <string name="today_progress_empty_summary">No tasks scheduled for today</string>
+    <string name="today_progress_all_done">All tasks for today are complete</string>
+    <string name="today_section_active">To do (%1$d)</string>
+    <string name="today_section_completed">Completed (%1$d)</string>
+    <string name="today_empty_title">Your day is clear</string>
+    <string name="today_empty_desc">Add a task to gently map out what matters most today.</string>
+    <string name="today_empty_cta">Add a task</string>
+    <string name="today_error_title">Could not load today\'s tasks</string>
+    <string name="today_error_desc">Something interrupted loading your local tasks. Try again in a moment.</string>
+    <string name="cd_task_more_actions">More actions for task</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_save">Save</string>
+    <string name="action_create_task">Save task</string>
+    <string name="action_update_task">Save changes</string>
+    <string name="action_discard">Discard</string>
+    <string name="action_keep_editing">Keep editing</string>
+
+    <!-- Task Editor (Create / Edit) -->
+    <string name="editor_create_title">New Task</string>
+    <string name="editor_edit_title">Edit Task</string>
+    <string name="editor_field_title_label">Title</string>
+    <string name="editor_field_title_placeholder">What would you like to focus on?</string>
+    <string name="editor_field_title_error">Please enter a task title.</string>
+    <string name="editor_field_desc_label">Description (optional)</string>
+    <string name="editor_field_desc_placeholder">Add helpful details or notes…</string>
+    <string name="editor_section_due_date">Due date</string>
+    <string name="editor_section_due_time">Due time</string>
+    <string name="editor_section_priority">Priority</string>
+    <string name="editor_section_list">List</string>
+    <string name="editor_date_today">Today</string>
+    <string name="editor_date_tomorrow">Tomorrow</string>
+    <string name="editor_date_pick">Pick date</string>
+    <string name="editor_date_none">No date</string>
+    <string name="editor_time_pick">Set time</string>
+    <string name="editor_time_clear">Clear time</string>
+    <string name="editor_list_none">No list</string>
+    <string name="editor_time_picker_title">Select due time</string>
+    <string name="editor_discard_title">Discard changes?</string>
+    <string name="editor_discard_message">You have unsaved changes to this task. Discard them?</string>
+
+    <!-- Delete Confirmation & Task Feedback -->
+    <string name="delete_task_title">Delete task?</string>
+    <string name="delete_task_message">\"%1$s\" will be removed from your tasks.</string>
+    <string name="feedback_task_created">Task added</string>
+    <string name="feedback_task_created_other_date">Task saved for %1$s</string>
+    <string name="feedback_task_created_no_date">Task saved without a due date</string>
+    <string name="feedback_task_updated">Task updated</string>
+    <string name="feedback_task_completed">Task completed</string>
+    <string name="feedback_task_reopened">Task reopened</string>
+    <string name="feedback_task_deleted">Task deleted</string>
+    <string name="feedback_task_restored">Task restored</string>
+    <string name="feedback_task_error">Could not save your change. Please try again.</string>
+
+    <!-- Phase 3: Upcoming Screen -->
+    <string name="cd_pick_calendar_date">Pick a specific date</string>
+    <string name="upcoming_subtitle_count">%1$d scheduled ahead</string>
+    <string name="upcoming_subtitle_empty">Clear schedule ahead</string>
+    <string name="upcoming_filter_all">All</string>
+    <string name="upcoming_filter_show_completed">Completed (%1$d)</string>
+    <string name="upcoming_filter_custom_date">Selected: %1$s</string>
+    <string name="upcoming_clear_date_filter">Show all</string>
+    <string name="upcoming_section_no_date">No due date</string>
+    <string name="upcoming_group_count">%1$d</string>
+    <string name="upcoming_empty_all_title">Nothing scheduled ahead</string>
+    <string name="upcoming_empty_all_desc">Plan ahead for tomorrow or future dates to keep your week calm and predictable.</string>
+    <string name="upcoming_empty_date_title">No tasks on %1$s</string>
+    <string name="upcoming_empty_date_desc">This day is open. Add a task or pick another date to review your schedule.</string>
+    <string name="upcoming_empty_cta">Schedule a task</string>
+    <string name="upcoming_error_title">Could not load upcoming tasks</string>
+    <string name="upcoming_error_desc">Something interrupted loading your schedule. Try again in a moment.</string>
+
+    <!-- Phase 4: Lists / Projects -->
+    <string name="lists_subtitle_count">%1$d lists</string>
+    <string name="lists_subtitle_empty">No lists yet</string>
+    <string name="lists_empty_title">Create your first list</string>
+    <string name="lists_empty_desc">Group related tasks into calm, focused lists like Personal, Work, or Health.</string>
+    <string name="lists_empty_cta">New list</string>
+    <string name="lists_error_title">Could not load your lists</string>
+    <string name="lists_error_desc">Something interrupted loading your lists. Try again in a moment.</string>
+    <string name="cd_add_list">Create new list</string>
+    <string name="cd_list_more_actions">More actions for list</string>
+    <string name="cd_edit_list">Rename or edit list</string>
+    <string name="list_task_count_empty">No tasks yet</string>
+    <string name="list_task_count_summary">%1$d of %2$d completed</string>
+    <string name="list_unassigned_name">Unassigned</string>
+    <string name="list_unassigned_subtitle">Tasks without a list</string>
+    <string name="action_rename_list">Rename / Edit</string>
+    <string name="action_move_to_list">Move to list</string>
+
+    <!-- List Editor (Create / Rename) -->
+    <string name="list_editor_create_title">New List</string>
+    <string name="list_editor_edit_title">Edit List</string>
+    <string name="list_editor_name_label">List name</string>
+    <string name="list_editor_name_placeholder">e.g. Reading, Travel, Side Project</string>
+    <string name="list_editor_name_error">Please enter a list name.</string>
+    <string name="list_editor_icon_label">Icon</string>
+    <string name="list_editor_accent_label">Accent</string>
+    <string name="action_create_list">Create list</string>
+    <string name="action_save_list">Save list</string>
+
+    <!-- List Deletion & Detail -->
+    <string name="delete_list_title">Delete list?</string>
+    <string name="delete_list_message_empty">\"%1$s\" has no tasks and will be permanently removed.</string>
+    <string name="delete_list_message_with_tasks">\"%1$s\" contains %2$d task(s). Deleting this list will keep all tasks and move them to Unassigned.</string>
+    <string name="list_detail_empty_title">No tasks in %1$s</string>
+    <string name="list_detail_empty_desc">Add a task directly to this list to keep everything organized in one place.</string>
+    <string name="list_detail_unassigned_empty_title">No unassigned tasks</string>
+    <string name="list_detail_unassigned_empty_desc">All of your tasks are neatly organized into lists.</string>
+    <string name="list_detail_empty_cta">Add task</string>
+    <string name="move_task_sheet_title">Move task to list</string>
+    <string name="feedback_list_created">List created</string>
+    <string name="feedback_list_updated">List updated</string>
+    <string name="feedback_list_deleted">List deleted</string>
+    <string name="feedback_list_deleted_preserved">List deleted · %1$d task(s) moved to Unassigned</string>
+    <string name="feedback_task_moved">Moved to %1$s</string>
+    <string name="feedback_task_moved_unassigned">Moved to Unassigned</string>
+
+    <!-- Phase 5: Completed, Search, Filters & Sorting -->
+    <string name="completed_subtitle_count">%1$d completed</string>
+    <string name="completed_subtitle_empty">0 completed</string>
+    <string name="completed_subtitle_results">%1$d matching tasks</string>
+    <string name="completed_subtitle_result_single">1 matching task</string>
+    <string name="completed_search_placeholder">Search title, notes, or list…</string>
+    <string name="filter_status_completed">Completed</string>
+    <string name="filter_status_all">All</string>
+    <string name="filter_status_active">Active</string>
+    <string name="filter_chip_label">Filters</string>
+    <string name="filter_chip_label_count">Filters (%1$d)</string>
+    <string name="sort_chip_due_date">Sort: Due date</string>
+    <string name="sort_chip_created_date">Sort: Created</string>
+    <string name="sort_chip_priority">Sort: Priority</string>
+    <string name="sort_option_due_date">Due date</string>
+    <string name="sort_option_created_date">Created date</string>
+    <string name="sort_option_priority">Priority</string>
+    <string name="filter_sheet_title">Filter &amp; Sort</string>
+    <string name="filter_section_status">Status</string>
+    <string name="filter_section_priority">Priority</string>
+    <string name="filter_section_list">List</string>
+    <string name="filter_section_sort">Sort by</string>
+    <string name="filter_any">Any</string>
+    <string name="action_reset_filters">Reset</string>
+    <string name="action_clear_filters">Clear filters</string>
+    <string name="action_done">Done</string>
+    <string name="action_restore_task">Restore task</string>
+    <string name="completed_empty_title">No completed tasks yet</string>
+    <string name="completed_empty_desc">Completed tasks will rest here once you check them off.</string>
+    <string name="completed_no_results_title">No matching tasks</string>
+    <string name="completed_no_results_desc">Try adjusting your search or clearing active filters.</string>
+    <string name="completed_error_title">Could not load tasks</string>
+    <string name="completed_error_desc">Something interrupted loading your task history. Try again in a moment.</string>
+
+    <!-- Phase 6: Task Detail & Enhanced Task Editor UX -->
+    <string name="task_detail_title">Task Details</string>
+    <string name="task_detail_status_active">Active</string>
+    <string name="task_detail_status_completed">Completed</string>
+    <string name="task_detail_status_overdue">Overdue</string>
+    <string name="task_detail_no_description">No description added.</string>
+    <string name="task_detail_section_details">Details</string>
+    <string name="task_detail_section_activity">Activity</string>
+    <string name="task_detail_label_status">Status</string>
+    <string name="task_detail_label_due_date">Due date</string>
+    <string name="task_detail_label_due_time">Due time</string>
+    <string name="task_detail_label_priority">Priority</string>
+    <string name="task_detail_label_list">List</string>
+    <string name="task_detail_label_created">Created</string>
+    <string name="task_detail_label_updated">Last updated</string>
+    <string name="task_detail_label_completed_on">Completed on</string>
+    <string name="task_detail_empty_due_date">No due date</string>
+    <string name="task_detail_empty_due_time">No time set</string>
+    <string name="task_detail_action_complete">Mark complete</string>
+    <string name="task_detail_action_reopen">Reopen task</string>
+    <string name="task_detail_not_found_title">Task not found</string>
+    <string name="task_detail_not_found_desc">This task may have been removed. Return to your lists to continue.</string>
+    <string name="task_detail_error_title">Could not load task</string>
+    <string name="task_detail_error_desc">Something interrupted loading this task. Try again in a moment.</string>
+    <string name="action_go_back">Go back</string>
+    <string name="editor_date_next_week">Next week</string>
+    <string name="editor_time_morning">9:00 AM</string>
+    <string name="editor_time_afternoon">2:00 PM</string>
+    <string name="editor_time_evening">6:00 PM</string>
+    <string name="editor_title_char_count">%1$d characters</string>
+
+    <!-- Phase 7: Settings & Theme Management -->
+    <string name="settings_subtitle">Personalize your calm workspace</string>
+    <string name="settings_theme_desc_light">Soft off-white daylight surfaces with gentle contrast.</string>
+    <string name="settings_theme_desc_dark">Deep twilight slate surfaces crafted for evening focus.</string>
+    <string name="settings_theme_desc_system">Automatically matches your device\'s light or dark setting.</string>
+    <string name="settings_section_general">General</string>
+    <string name="settings_default_list_title">Default list</string>
+    <string name="settings_default_list_subtitle">Pre-selected when creating new tasks</string>
+    <string name="settings_default_list_none">None</string>
+    <string name="settings_default_list_sheet_title">Choose default list</string>
+    <string name="settings_default_list_option_none">None (no default list)</string>
+    <string name="settings_start_of_week_title">Start of week</string>
+    <string name="settings_start_of_week_subtitle">Choose the first day of your weekly rhythm</string>
+    <string name="settings_week_monday">Monday</string>
+    <string name="settings_week_sunday">Sunday</string>
+    <string name="settings_confirm_delete_title">Confirm before deleting</string>
+    <string name="settings_confirm_delete_subtitle">Ask before removing a task from your workspace</string>
+    <string name="settings_section_about">About</string>
+    <string name="settings_version_format">Version %1$s</string>
+    <string name="settings_about_title">About CalmTask</string>
+    <string name="settings_about_subtitle">Calm, local-first daily task planning</string>
+    <string name="settings_about_dialog_body">CalmTask is designed to help you organize your day without visual noise or clutter. Plan today, look ahead, group work into simple lists, and switch effortlessly between Light and Dark themes.</string>
+    <string name="settings_privacy_title">Privacy</string>
+    <string name="settings_privacy_subtitle">All tasks stay privately on your device</string>
+    <string name="settings_privacy_dialog_title">Privacy Policy</string>
+    <string name="settings_privacy_dialog_body">CalmTask stores your tasks, lists, and settings locally on this device. No account is required, and your personal tasks are never uploaded or shared with external servers. A full published policy link will accompany store distribution.</string>
+    <string name="feedback_default_list_updated">Default list set to %1$s</string>
+    <string name="feedback_default_list_cleared">Default list cleared</string>
+    <string name="feedback_start_of_week_updated">Start of week set to %1$s</string>
+    <string name="feedback_confirm_delete_on">Delete confirmation enabled</string>
+    <string name="feedback_confirm_delete_off">Delete confirmation turned off</string>
+    <string name="cd_open_setting_detail">Open %1$s</string>
+
+    <!-- Phase 9: Accessibility Labels -->
+    <string name="cd_date_strip_all">Show all upcoming dates</string>
+    <string name="cd_date_strip_day">%1$s %2$s</string>
+    <string name="cd_date_strip_day_with_tasks">%1$s %2$s, has active tasks</string>
+</resources>

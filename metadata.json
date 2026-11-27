@@ -1,0 +1,6 @@
+{
+  "name": "CalmTask",
+  "description": "A calm, minimal, mobile-first To-Do and task planner app with soft lavender aesthetics, light/dark themes, and reliable local persistence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
